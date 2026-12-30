@@ -93,3 +93,5 @@ docker compose up -d
 Android app (emulator) → FastAPI → PostgreSQL. Browser ATM → same API. Authentication uses password hashes and expiring random bearer tokens stored as hashes. Transfer review binds sender, recipient and amount server-side; confirmation looks up the immutable record and requires account ownership and PIN. PIN failures are recorded separately from settlement and limited per account. A database write lock serializes the demo ledger operations. Each financial event posts balanced entries in one transaction. Escrow reserves funds before the kiosk can mark credits dispensed. Archived evidence never enters the live database.
 
 This educational implementation is **not production banking software**. It omits login-specific rate limiting, TLS, production MFA, secure secrets management, real payment integrations, fault-tolerant distributed settlement, automated expiry reconciliation, and a professional security assessment. Expired vouchers remain in escrow until manually cancelled. A global mutex favors clarity over throughput. A real bank would need much stronger controls and independent review.
+#   S e c u r e B a n k  
+ 
