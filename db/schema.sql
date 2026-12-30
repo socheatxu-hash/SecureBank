@@ -1,0 +1,32 @@
+CREATE TABLE IF NOT EXISTS mutex (id INTEGER PRIMARY KEY, value INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS accounts (
+ id TEXT PRIMARY KEY, username TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, pin_hash TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS pin_attempts (
+ account_id TEXT PRIMARY KEY REFERENCES accounts(id), failures INTEGER NOT NULL CHECK(failures >= 0),
+ locked_until BIGINT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions (
+ token_hash TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id),
+ expires BIGINT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS transfers (
+ id TEXT PRIMARY KEY, sender TEXT NOT NULL REFERENCES accounts(id),
+ recipient TEXT NOT NULL REFERENCES accounts(id), riel BIGINT NOT NULL CHECK(riel > 0),
+ state TEXT NOT NULL CHECK(state IN ('REVIEW','SETTLED')),
+ expires BIGINT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS withdrawals (
+ id TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id),
+ riel BIGINT NOT NULL CHECK(riel > 0),
+ code_hash TEXT UNIQUE NOT NULL, state TEXT NOT NULL CHECK(state IN ('RESERVED','DISPENSED','CANCELLED')),
+ expires BIGINT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS ledger (
+ event_id TEXT NOT NULL, pocket TEXT NOT NULL, delta BIGINT NOT NULL CHECK(delta <> 0),
+ kind TEXT NOT NULL, created BIGINT NOT NULL, PRIMARY KEY(event_id,pocket)
+);
+CREATE TABLE IF NOT EXISTS audit (
+ id TEXT PRIMARY KEY, event TEXT NOT NULL, actor TEXT NOT NULL, object_id TEXT NOT NULL, created BIGINT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ledger_pocket_idx ON ledger(pocket);

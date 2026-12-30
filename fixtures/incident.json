@@ -1,0 +1,77 @@
+{
+  "case_id": "SB-IR-017",
+  "notice": "Synthetic archival snapshot from a fictional legacy system. Never imported into the live ledger. All values are whole simulated Khmer riel (KHR).",
+  "opening": {
+    "CASE-A": 4000000,
+    "CASE-B": 400000,
+    "ATM_ESCROW": 0,
+    "ATM_DISPENSED": 0
+  },
+  "events": [
+    {
+      "time_utc": "2026-11-15T09:00:00Z",
+      "event": "AUTHENTICATED",
+      "actor": "CASE-A",
+      "reference": "T-701",
+      "result": "OK"
+    },
+    {
+      "time_utc": "2026-11-15T09:01:00Z",
+      "event": "TRANSFER_AUTHORIZED",
+      "actor": "CASE-A",
+      "reference": "T-701",
+      "riel": 2000000,
+      "result": "OK"
+    },
+    {
+      "time_utc": "2026-11-15T09:01:01Z",
+      "event": "LEGACY_SETTLEMENT",
+      "reference": "T-701",
+      "result": "RECONCILIATION_WARNING",
+      "entries": [
+        {
+          "pocket": "CASE-B",
+          "delta": 2000000
+        }
+      ]
+    },
+    {
+      "time_utc": "2026-11-15T09:03:00Z",
+      "event": "ATM_RESERVED",
+      "reference": "W-812",
+      "result": "OK",
+      "entries": [
+        {
+          "pocket": "CASE-B",
+          "delta": -2000000
+        },
+        {
+          "pocket": "ATM_ESCROW",
+          "delta": 2000000
+        }
+      ]
+    },
+    {
+      "time_utc": "2026-11-15T09:04:00Z",
+      "event": "ATM_DISPENSED",
+      "reference": "W-812",
+      "result": "OK",
+      "entries": [
+        {
+          "pocket": "ATM_ESCROW",
+          "delta": -2000000
+        },
+        {
+          "pocket": "ATM_DISPENSED",
+          "delta": 2000000
+        }
+      ]
+    }
+  ],
+  "closing": {
+    "CASE-A": 4000000,
+    "CASE-B": 400000,
+    "ATM_ESCROW": 0,
+    "ATM_DISPENSED": 2000000
+  }
+}

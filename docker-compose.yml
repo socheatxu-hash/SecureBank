@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: securebank
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: local-only-lab
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d securebank"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - labdata_khr_v4:/var/lib/postgresql/data
+    networks: [backend]
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://lab:local-only-lab@db:5432/securebank
+      ATM_KEY: training-kiosk-only
+    ports:
+      - "127.0.0.1:8811:8811"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [frontend, backend]
+    volumes:
+      - ./tests:/app/tests:ro
+networks:
+  frontend:
+    driver: bridge
+  backend:
+    internal: true
+volumes:
+  labdata_khr_v4:

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.sqlite
+.idea/
+.gradle/
+local.properties
+**/build/
